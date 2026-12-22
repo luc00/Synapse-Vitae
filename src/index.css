@@ -2,6 +2,18 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-brand-sky: #0ea5e9;
+  --color-brand-azure: #0284c7;
+  --color-brand-deep: #0369a1;
+  --color-brand-horizon: #1d4ed8;
+  --color-brand-meadow: #22c55e;
+  --color-brand-meadow-deep: #15803d;
+  --color-brand-cloud: #f4f9fd;
+  --color-brand-ink: #0a0f18;
+  --font-serif-brand: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -9,6 +21,111 @@
 
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+.font-brand {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+/* Subtle halftone sky & meadow backdrop echoing the Medicine Vitae logo */
+.mv-hero-surface {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(rgba(14, 165, 233, 0.16) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(34, 197, 94, 0.14) 1.2px, transparent 1.2px),
+    linear-gradient(155deg, rgba(224, 242, 254, 0.55) 0%, rgba(255, 255, 255, 0.96) 52%, rgba(220, 252, 231, 0.5) 100%);
+  background-size: 16px 16px, 16px 16px, 100% 100%;
+  background-position: 0 0, 8px 8px, 0 0;
+}
+
+.dark .mv-hero-surface {
+  background-color: #091525;
+  background-image:
+    radial-gradient(rgba(56, 189, 248, 0.14) 1.1px, transparent 1.1px),
+    radial-gradient(rgba(74, 222, 128, 0.09) 1.1px, transparent 1.1px),
+    linear-gradient(155deg, rgba(12, 74, 110, 0.42) 0%, rgba(9, 21, 37, 0.95) 55%, rgba(20, 83, 45, 0.28) 100%);
+  background-size: 18px 18px, 18px 18px, 100% 100%;
+  background-position: 0 0, 9px 9px, 0 0;
+}
+
+.mv-horizon-rule {
+  background: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 45%, #38bdf8 65%, #22c55e 100%);
+}
+
+/* Magical halftone atmosphere for the Medicine Vitae loading screen */
+.mv-splash-surface {
+  background-color: #f4f9fd;
+  background-image:
+    radial-gradient(rgba(14, 165, 233, 0.14) 1.15px, transparent 1.15px),
+    radial-gradient(rgba(34, 197, 94, 0.11) 1.15px, transparent 1.15px),
+    linear-gradient(165deg, #e0f2fe 0%, #f8fcff 48%, #dcfce7 100%);
+  background-size: 18px 18px, 18px 18px, 100% 100%;
+  background-position: 0 0, 9px 9px, 0 0;
+}
+
+.dark .mv-splash-surface {
+  background-color: #050d18;
+  background-image:
+    radial-gradient(rgba(56, 189, 248, 0.13) 1.1px, transparent 1.1px),
+    radial-gradient(rgba(74, 222, 128, 0.08) 1.1px, transparent 1.1px),
+    linear-gradient(165deg, #07192e 0%, #050d18 52%, #071f17 100%);
+  background-size: 20px 20px, 20px 20px, 100% 100%;
+  background-position: 0 0, 10px 10px, 0 0;
+}
+
+.mv-aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.42;
+  will-change: transform, opacity;
+}
+
+.dark .mv-aurora {
+  opacity: 0.24;
+}
+
+.mv-aurora-sky {
+  width: 52vmax;
+  height: 52vmax;
+  top: -18vmax;
+  left: -12vmax;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.55) 0%, rgba(14, 165, 233, 0) 70%);
+  animation: mv-aurora-float-a 9s ease-in-out infinite alternate;
+}
+
+.mv-aurora-meadow {
+  width: 48vmax;
+  height: 48vmax;
+  bottom: -20vmax;
+  right: -10vmax;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.48) 0%, rgba(34, 197, 94, 0) 70%);
+  animation: mv-aurora-float-b 11s ease-in-out infinite alternate;
+}
+
+.mv-aurora-horizon {
+  width: 42vmax;
+  height: 42vmax;
+  bottom: -14vmax;
+  left: 16vmax;
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.35) 0%, rgba(29, 78, 216, 0) 70%);
+  animation: mv-aurora-float-a 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes mv-aurora-float-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(6vw, 4vh, 0) scale(1.08); }
+}
+
+@keyframes mv-aurora-float-b {
+  0% { transform: translate3d(0, 0, 0) scale(1.02); }
+  100% { transform: translate3d(-5vw, -4vh, 0) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-aurora {
+    animation: none !important;
   }
 }
 

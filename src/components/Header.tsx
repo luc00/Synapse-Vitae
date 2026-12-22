@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pill, Moon, Sun, Bell, ShieldAlert, Sparkles, Clock } from 'lucide-react';
+import { Moon, Sun, Bell } from 'lucide-react';
 
 interface HeaderProps {
   activeTab: 'catalogo' | 'verificatore' | 'stacks' | 'fegato' | 'promemoria';
@@ -16,168 +16,105 @@ export const Header: React.FC<HeaderProps> = ({
   setDarkMode,
   reminderCount
 }) => {
+  const navItems: Array<{ id: HeaderProps['activeTab']; label: string }> = [
+    { id: 'catalogo', label: 'Enciclopedia' },
+    { id: 'verificatore', label: 'Verificatore' },
+    { id: 'stacks', label: 'Combinazioni' },
+    { id: 'fegato', label: 'Fegato' }
+  ];
+
   return (
-    <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        
-        {/* Zone 1: Single text element wordmark */}
+    <header className="sticky top-0 z-40 bg-[#f4f9fd]/90 dark:bg-[#060f1a]/90 backdrop-blur-md border-b border-sky-200/60 dark:border-sky-900/50 transition-colors">
+      <div className="h-[2px] w-full mv-horizon-rule" aria-hidden="true" />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-8">
+
+        {/* Zone 1: Logo + Serif Wordmark */}
         <button
           onClick={() => setActiveTab('catalogo')}
-          className="text-left group cursor-pointer focus:outline-none"
-          aria-label="Home Synapse & Vitae"
+          className="flex items-center gap-2.5 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-md shrink-0"
+          aria-label="Home Medicine Vitae"
         >
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center font-bold text-base shadow-sm">
-              <Pill className="w-4 h-4" />
-            </div>
-            <div>
-              <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
-                SYNAPSE & VITAE
-              </span>
-            </div>
-          </div>
+          <span className="w-7 h-7 rounded-md overflow-hidden bg-white border border-sky-200/80 dark:border-sky-700/70 shrink-0 flex items-center justify-center">
+            <img
+              src="/assets/aistudio/logo_Medicine_Opintado_c3dbd164.png"
+              alt="Medicine Vitae"
+              className="w-full h-full object-cover scale-[1.35] object-[center_45%]"
+              referrerPolicy="no-referrer"
+            />
+          </span>
+          <span className="font-brand text-lg sm:text-xl font-bold tracking-[0.12em] text-[#0a0f18] dark:text-white uppercase whitespace-nowrap shrink-0">
+            Medicine Vitae
+          </span>
         </button>
 
-        {/* Zone 2: 5 clean single-line text navigation links */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
-          <button
-            onClick={() => setActiveTab('catalogo')}
-            className={`whitespace-nowrap transition-colors pb-1 border-b-2 ${
-              activeTab === 'catalogo'
-                ? 'border-teal-600 text-teal-700 dark:text-teal-400 dark:border-teal-400 font-semibold'
-                : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            Enciclopedia Integratori
-          </button>
-
-          <button
-            onClick={() => setActiveTab('verificatore')}
-            className={`whitespace-nowrap transition-colors pb-1 border-b-2 flex items-center gap-1.5 ${
-              activeTab === 'verificatore'
-                ? 'border-teal-600 text-teal-700 dark:text-teal-400 dark:border-teal-400 font-semibold'
-                : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
-            Verificatore Stack
-          </button>
-
-          <button
-            onClick={() => setActiveTab('stacks')}
-            className={`whitespace-nowrap transition-colors pb-1 border-b-2 ${
-              activeTab === 'stacks'
-                ? 'border-teal-600 text-teal-700 dark:text-teal-400 dark:border-teal-400 font-semibold'
-                : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            Combinazioni Top
-          </button>
-
-          <button
-            onClick={() => setActiveTab('fegato')}
-            className={`whitespace-nowrap transition-colors pb-1 border-b-2 flex items-center gap-1.5 ${
-              activeTab === 'fegato'
-                ? 'border-amber-600 text-amber-700 dark:text-amber-400 dark:border-amber-400 font-semibold'
-                : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            <ShieldAlert className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-            Guida Fegato & Pause
-          </button>
-
-          <button
-            onClick={() => setActiveTab('promemoria')}
-            className={`whitespace-nowrap transition-colors pb-1 border-b-2 flex items-center gap-1.5 ${
-              activeTab === 'promemoria'
-                ? 'border-teal-600 text-teal-700 dark:text-teal-400 dark:border-teal-400 font-semibold'
-                : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            <Clock className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
-            Il Mio Promemoria
-            {reminderCount > 0 && (
-              <span className="text-xs bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 px-1.5 py-0.2 rounded font-mono">
-                {reminderCount}
-              </span>
-            )}
-          </button>
+        {/* Zone 2: 4 clean single-line navigation links */}
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Navigazione principale">
+          {navItems.map(item => (
+            <button
+              key={item.id}
+              onClick={() => setActiveTab(item.id)}
+              className={`whitespace-nowrap shrink-0 transition-colors py-1 border-b-[1.5px] ${
+                activeTab === item.id
+                  ? item.id === 'fegato'
+                    ? 'border-green-600 text-green-800 dark:text-green-400 dark:border-green-400 font-semibold'
+                    : 'border-sky-600 text-[#0a0f18] dark:text-white dark:border-sky-400 font-semibold'
+                  : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-[#0a0f18] dark:hover:text-white'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
         </nav>
 
-        {/* Zone 3: 1 primary action + Theme toggle */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Theme switch + single Promemoria action */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setDarkMode(!darkMode)}
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-sky-100/70 dark:hover:bg-sky-950/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
             title={darkMode ? 'Attiva modalità chiara' : 'Attiva modalità scura'}
-            aria-label="Toggle tema scuro"
+            aria-label="Cambia tema chiaro o scuro"
           >
-            {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+            {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
           </button>
 
           <button
             onClick={() => setActiveTab('promemoria')}
-            className="px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 rounded-lg transition-colors whitespace-nowrap flex items-center gap-2 shadow-sm"
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+              activeTab === 'promemoria'
+                ? 'bg-sky-700 text-white'
+                : 'bg-[#0a0f18] hover:bg-sky-800 text-white dark:bg-sky-600 dark:hover:bg-sky-500'
+            }`}
           >
             <Bell className="w-3.5 h-3.5" />
-            <span>Promemoria Attivo</span>
+            <span>Promemoria</span>
+            {reminderCount > 0 && (
+              <span className="font-mono tabular-nums opacity-80">· {reminderCount}</span>
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile nav drawer tabs */}
-      <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 px-4 py-2 flex items-center justify-between gap-1 overflow-x-auto text-xs">
-        <button
-          onClick={() => setActiveTab('catalogo')}
-          className={`px-2.5 py-1.5 rounded-md whitespace-nowrap font-medium ${
-            activeTab === 'catalogo'
-              ? 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200'
-              : 'text-slate-600 dark:text-slate-400'
-          }`}
-        >
-          Enciclopedia
-        </button>
-        <button
-          onClick={() => setActiveTab('verificatore')}
-          className={`px-2.5 py-1.5 rounded-md whitespace-nowrap font-medium ${
-            activeTab === 'verificatore'
-              ? 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200'
-              : 'text-slate-600 dark:text-slate-400'
-          }`}
-        >
-          Verificatore
-        </button>
-        <button
-          onClick={() => setActiveTab('stacks')}
-          className={`px-2.5 py-1.5 rounded-md whitespace-nowrap font-medium ${
-            activeTab === 'stacks'
-              ? 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200'
-              : 'text-slate-600 dark:text-slate-400'
-          }`}
-        >
-          Stack Top
-        </button>
-        <button
-          onClick={() => setActiveTab('fegato')}
-          className={`px-2.5 py-1.5 rounded-md whitespace-nowrap font-medium ${
-            activeTab === 'fegato'
-              ? 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200'
-              : 'text-slate-600 dark:text-slate-400'
-          }`}
-        >
-          Fegato & Cicli
-        </button>
-        <button
-          onClick={() => setActiveTab('promemoria')}
-          className={`px-2.5 py-1.5 rounded-md whitespace-nowrap font-medium ${
-            activeTab === 'promemoria'
-              ? 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200'
-              : 'text-slate-600 dark:text-slate-400'
-          }`}
-        >
-          Promemoria ({reminderCount})
-        </button>
-      </div>
+      {/* Compact mobile nav strip */}
+      <nav
+        className="md:hidden border-t border-sky-200/50 dark:border-sky-900/50 px-3 py-1 flex items-center justify-between gap-1 overflow-x-auto text-xs"
+        aria-label="Navigazione mobile"
+      >
+        {navItems.map(item => (
+          <button
+            key={item.id}
+            onClick={() => setActiveTab(item.id)}
+            className={`px-2.5 py-1.5 rounded-md whitespace-nowrap shrink-0 transition-colors ${
+              activeTab === item.id
+                ? item.id === 'fegato'
+                  ? 'text-green-800 dark:text-green-300 font-semibold bg-green-100/70 dark:bg-green-950/60'
+                  : 'text-sky-900 dark:text-sky-200 font-semibold bg-sky-100/80 dark:bg-sky-950/60'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
     </header>
   );
 };

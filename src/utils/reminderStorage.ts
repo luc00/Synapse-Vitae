@@ -1,6 +1,7 @@
 import { ReminderState } from '../types/reminder';
 
-const STORAGE_KEY = 'synapse_vitae_reminder_state_v1';
+const STORAGE_KEY = 'medicine_vitae_reminder_state_v1';
+const LEGACY_STORAGE_KEY = 'synapse_vitae_reminder_state_v1';
 
 const getTodayString = () => new Date().toISOString().split('T')[0];
 
@@ -112,7 +113,7 @@ export const DEFAULT_REMINDER_STATE: ReminderState = {
 export function loadReminderState(): ReminderState {
   if (typeof window === 'undefined') return DEFAULT_REMINDER_STATE;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return DEFAULT_REMINDER_STATE;
     const parsed = JSON.parse(raw) as ReminderState;
     

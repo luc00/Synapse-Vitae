@@ -1,17 +1,13 @@
 import React, { useState } from 'react';
-import { Supplement, CategoryType } from '../types/supplement';
-import { 
-  Search, 
-  Sparkles, 
-  Clock, 
-  ShieldCheck, 
-  ShieldAlert, 
-  Plus, 
-  Check, 
-  ExternalLink,
-  Filter,
-  CheckCircle2,
-  AlertTriangle
+import { Supplement } from '../types/supplement';
+import {
+  Search,
+  Clock,
+  ShieldCheck,
+  ShieldAlert,
+  Plus,
+  Check,
+  ArrowUpRight
 } from 'lucide-react';
 
 interface CatalogViewProps {
@@ -33,68 +29,51 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('tutti');
   const [selectedGoal, setSelectedGoal] = useState<string>('tutti');
   const [selectedLiverFilter, setSelectedLiverFilter] = useState<string>('tutti');
+  const [visibleCount, setVisibleCount] = useState(24);
 
   const categories = [
     { id: 'tutti', label: 'Tutti' },
     { id: 'vitamine', label: 'Vitamine' },
     { id: 'minerali', label: 'Minerali' },
-    { id: 'acidi_grassi', label: 'Lipidi & Omega-3' },
-    { id: 'nootropi', label: 'Nootropi & Cervello' },
+    { id: 'acidi_grassi', label: 'Omega-3' },
+    { id: 'nootropi', label: 'Nootropi' },
     { id: 'aminoacidi', label: 'Aminoacidi' },
-    { id: 'erbe_adattogeni', label: 'Erbe & Adattogeni' },
-    { id: 'digestione', label: 'Microbiota & Intestino' },
-    { id: 'longevita', label: 'Longevità & Anti-Aging' },
-    { id: 'articolazioni', label: 'Articolazioni & Collagene' }
+    { id: 'erbe_adattogeni', label: 'Erbe' },
+    { id: 'digestione', label: 'Intestino' },
+    { id: 'longevita', label: 'Longevità' },
+    { id: 'articolazioni', label: 'Articolazioni' }
   ];
 
   const goals = [
-    { id: 'tutti', label: 'Tutti gli Obiettivi' },
-    { id: 'sonno', label: 'Sonno & Riposo' },
-    { id: 'energia', label: 'Energia & Vitalità' },
-    { id: 'fegato_detox', label: 'Salute Fegato & Detox' },
-    { id: 'focus_memoria', label: 'Focus & Memoria' },
-    { id: 'massa_recupero', label: 'Sport & Muscoli' },
-    { id: 'immunita', label: 'Sistema Immunitario' },
-    { id: 'articolazioni', label: 'Articolazioni & Pelle' },
+    { id: 'tutti', label: 'Tutti gli obiettivi' },
+    { id: 'sonno', label: 'Sonno' },
+    { id: 'energia', label: 'Energia' },
+    { id: 'fegato_detox', label: 'Fegato' },
+    { id: 'focus_memoria', label: 'Focus' },
+    { id: 'massa_recupero', label: 'Sport' },
+    { id: 'immunita', label: 'Immunità' },
+    { id: 'articolazioni', label: 'Articolazioni' },
     { id: 'longevita', label: 'Longevità' }
   ];
 
   const filtered = supplements.filter(sup => {
-    // Search query
     if (search.trim()) {
       const q = search.toLowerCase();
-      const match = sup.name.toLowerCase().includes(q) ||
-                    sup.scientificName.toLowerCase().includes(q) ||
-                    sup.shortTagline.toLowerCase().includes(q) ||
-                    sup.description.toLowerCase().includes(q) ||
-                    sup.primaryBenefits.some(b => b.toLowerCase().includes(q));
+      const match =
+        sup.name.toLowerCase().includes(q) ||
+        sup.scientificName.toLowerCase().includes(q) ||
+        sup.shortTagline.toLowerCase().includes(q) ||
+        sup.description.toLowerCase().includes(q) ||
+        sup.primaryBenefits.some(b => b.toLowerCase().includes(q));
       if (!match) return false;
     }
-
-    // Category
-    if (selectedCategory !== 'tutti' && sup.category !== selectedCategory) {
-      return false;
-    }
-
-    // Goal
-    if (selectedGoal !== 'tutti' && !sup.targetGoals.includes(selectedGoal)) {
-      return false;
-    }
-
-    // Liver filter
-    if (selectedLiverFilter === 'protettivo' && !sup.liverSafety.hepatoprotective) {
-      return false;
-    }
-    if (selectedLiverFilter === 'cicli' && sup.liverSafety.riskLevel !== 'alto_richiede_cicli') {
-      return false;
-    }
-
+    if (selectedCategory !== 'tutti' && sup.category !== selectedCategory) return false;
+    if (selectedGoal !== 'tutti' && !sup.targetGoals.includes(selectedGoal)) return false;
+    if (selectedLiverFilter === 'protettivo' && !sup.liverSafety.hepatoprotective) return false;
+    if (selectedLiverFilter === 'cicli' && sup.liverSafety.riskLevel !== 'alto_richiede_cicli') return false;
     return true;
   });
 
-  const [visibleCount, setVisibleCount] = useState(24);
-
-  // Reset pagination on filter or search change
   const handleSearchChange = (val: string) => {
     setSearch(val);
     setVisibleCount(24);
@@ -118,93 +97,82 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   const visibleSupplements = search.trim() ? filtered : filtered.slice(0, visibleCount);
 
   return (
-    <div className="space-y-6">
-      
-      {/* Search and Filters Header */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
-        
-        {/* Search Input */}
+    <div className="space-y-7">
+      {/* Open, unboxed Search & Filter Bar */}
+      <div className="space-y-4 pb-5 border-b border-sky-200/60 dark:border-sky-900/50">
         <div className="relative">
-          <Search className="w-5 h-5 absolute left-3.5 top-3.5 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Cerca per nome, principio attivo, obiettivo o beneficio (es. Magnesio, D3, Sonno, Fegato, Testosterone, Creatina, Berberina)..."
-            className="w-full pl-11 pr-4 py-3 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
+            placeholder="Cerca integratore, principio attivo o beneficio..."
+            aria-label="Cerca integratore"
+            className="w-full pl-10 pr-16 py-2.5 text-sm rounded-xl border border-sky-200/80 dark:border-sky-900 bg-white dark:bg-[#0b1728] text-[#0a0f18] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-shadow"
           />
           {search && (
             <button
               onClick={() => handleSearchChange('')}
-              className="absolute right-3.5 top-3.5 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-500 hover:text-[#0a0f18] dark:hover:text-white"
             >
               Azzera
             </button>
           )}
         </div>
 
-        {/* Category Filter Pills (Functional Buttons) */}
-        <div>
-          <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider block mb-2">
-            Categoria Farmaco-Nutrizionale ({supplements.length} Integratori Totali)
-          </span>
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+        {/* Clean underline category filter tabs */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             {categories.map(cat => (
               <button
                 key={cat.id}
                 onClick={() => handleCategoryChange(cat.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap transition-colors shrink-0 ${
+                className={`text-xs pb-1 border-b-[1.5px] whitespace-nowrap transition-colors ${
                   selectedCategory === cat.id
-                    ? 'bg-teal-700 text-white font-semibold shadow-xs'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    ? 'border-sky-600 text-[#0a0f18] dark:text-white dark:border-sky-400 font-semibold'
+                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-[#0a0f18] dark:hover:text-slate-200'
                 }`}
               >
                 {cat.label}
               </button>
             ))}
           </div>
-        </div>
 
-        {/* Secondary Filter Dropdowns: Goals & Liver Safety */}
-        <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="text-slate-500 font-medium">Obiettivo Primario:</span>
+          <div className="flex flex-wrap items-center gap-3 text-xs">
             <select
               value={selectedGoal}
               onChange={(e) => handleGoalChange(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-teal-500"
+              aria-label="Filtra per obiettivo"
+              className="px-2.5 py-1.5 rounded-lg border border-sky-200/80 dark:border-sky-900 bg-white dark:bg-[#0b1728] text-[#0a0f18] dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"
             >
               {goals.map(g => (
                 <option key={g.id} value={g.id}>{g.label}</option>
               ))}
             </select>
-          </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-slate-500 font-medium">Filtro Profilo Fegato:</span>
             <select
               value={selectedLiverFilter}
               onChange={(e) => handleLiverChange(e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-teal-500"
+              aria-label="Filtra per profilo fegato"
+              className="px-2.5 py-1.5 rounded-lg border border-sky-200/80 dark:border-sky-900 bg-white dark:bg-[#0b1728] text-[#0a0f18] dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500"
             >
-              <option value="tutti">Tutti i profili</option>
-              <option value="protettivo">Solo Epatoprotettivi (Fegato Sano)</option>
-              <option value="cicli">Solo con Cicli Obbligatori (Attenzione)</option>
+              <option value="tutti">Fegato: Tutti</option>
+              <option value="protettivo">Epatoprotettivi</option>
+              <option value="cicli">Richiede ciclo</option>
             </select>
-          </div>
 
-          <div className="ml-auto text-slate-400 font-mono">
-            Mostrati {visibleSupplements.length} di {filtered.length} {filtered.length === 1 ? 'integratore' : 'integratori'}
+            <span className="font-mono tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              {visibleSupplements.length}/{filtered.length}
+            </span>
           </div>
         </div>
-
       </div>
 
-      {/* Supplement Cards Grid */}
+      {/* Essential Cards Grid */}
       {filtered.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="py-16 text-center space-y-3">
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Nessun integratore corrisponde ai filtri selezionati. Prova a modificare la ricerca o i criteri.
+            Nessun integratore corrisponde ai filtri selezionati.
           </p>
           <button
             onClick={() => {
@@ -214,154 +182,131 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               setSelectedLiverFilter('tutti');
               setVisibleCount(24);
             }}
-            className="mt-3 px-4 py-2 text-xs font-semibold rounded-lg bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300"
+            className="text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline"
           >
-            Ripristina Tutti i Filtri
+            Ripristina filtri
           </button>
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {visibleSupplements.map(supplement => {
               const isSelectedInStack = selectedStackIds.includes(supplement.id);
 
               return (
-                <div
+                <article
                   key={supplement.id}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between group"
+                  className="rounded-xl border border-sky-200/70 dark:border-sky-900/60 bg-white dark:bg-[#0b1728] p-5 hover:border-sky-400/80 dark:hover:border-sky-700 transition-colors flex flex-col justify-between group"
                 >
                   <div>
-                    
-                    {/* Clean unboxed metadata kicker with typographic separator (§1.A) */}
-                    <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
-                      <div className="flex items-center gap-1.5 font-medium">
-                        <span className="text-teal-700 dark:text-teal-400 font-semibold">{supplement.categoryLabel}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono text-slate-400 truncate max-w-[140px]">{supplement.scientificName}</span>
-                      </div>
-
-                      {/* Hepatic badge */}
+                    {/* Quiet unboxed kicker */}
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-2">
+                      <span className="truncate font-medium text-sky-700 dark:text-sky-400">
+                        {supplement.categoryLabel}
+                      </span>
                       {supplement.liverSafety.hepatoprotective ? (
-                        <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium flex items-center gap-1" title="Sostanza epatoprotettiva">
-                          <ShieldCheck className="w-3.5 h-3.5" />
-                          <span>Protettivo</span>
+                        <span className="text-green-700 dark:text-green-400 font-medium flex items-center gap-1 shrink-0 whitespace-nowrap">
+                          <ShieldCheck className="w-3 h-3" />
+                          Protettivo
                         </span>
                       ) : supplement.liverSafety.riskLevel === 'alto_richiede_cicli' ? (
-                        <span className="text-[11px] text-rose-700 dark:text-rose-400 font-medium flex items-center gap-1" title="Richiede cicli di pausa">
-                          <ShieldAlert className="w-3.5 h-3.5" />
-                          <span>Ciclo ON/OFF</span>
+                        <span className="text-rose-700 dark:text-rose-400 font-medium flex items-center gap-1 shrink-0 whitespace-nowrap">
+                          <ShieldAlert className="w-3 h-3" />
+                          Ciclo
                         </span>
                       ) : null}
                     </div>
 
-                    {/* Title & Tagline */}
-                    <h3 
-                      onClick={() => onOpenDetail(supplement)}
-                      className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors cursor-pointer"
-                    >
-                      {supplement.name}
+                    {/* Title & 1-line tagline */}
+                    <h3 className="text-base font-bold text-[#0a0f18] dark:text-white leading-snug">
+                      <button
+                        type="button"
+                        onClick={() => onOpenDetail(supplement)}
+                        className="text-left hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+                      >
+                        {supplement.name}
+                      </button>
                     </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                       {supplement.shortTagline}
                     </p>
 
-                    {/* Key Benefits (quiet list) */}
-                    <div className="mt-4 space-y-1.5">
-                      {supplement.primaryBenefits.slice(0, 2).map((benefit, i) => (
-                        <div key={i} className="flex items-start gap-1.5 text-xs text-slate-600 dark:text-slate-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
-                          <span>{benefit}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Quick Timing & Liver Rules */}
-                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2 text-xs">
-                      <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
-                        <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                        <span className="font-medium text-slate-500">Orario:</span>
+                    {/* Essential quick facts */}
+                    <div className="mt-4 pt-3 border-t border-sky-100/80 dark:border-sky-900/50 space-y-1.5 text-xs">
+                      <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 min-w-0">
+                        <Clock className="w-3 h-3 text-slate-400 shrink-0" />
+                        <span className="font-medium text-slate-500 whitespace-nowrap shrink-0">Orario:</span>
                         <span className="truncate">{supplement.timing.instructions}</span>
                       </div>
-
-                      {/* Sinergie top */}
                       {supplement.positiveSynergies.length > 0 && (
-                        <div className="flex items-center gap-1.5 text-xs text-emerald-800 dark:text-emerald-400">
-                          <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                          <span className="font-medium">Ottimo con:</span>
+                        <div className="flex items-center gap-1.5 text-green-800 dark:text-green-400 min-w-0">
+                          <span className="font-medium whitespace-nowrap shrink-0">Con:</span>
                           <span className="truncate">{supplement.positiveSynergies.map(s => s.targetSupplementName).join(', ')}</span>
                         </div>
                       )}
-
-                      {/* Incompatibilità da evitare */}
                       {supplement.incompatibilities.length > 0 && (
-                        <div className="flex items-center gap-1.5 text-xs text-rose-800 dark:text-rose-400">
-                          <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                          <span className="font-medium">Non combinare:</span>
+                        <div className="flex items-center gap-1.5 text-rose-800 dark:text-rose-400 min-w-0">
+                          <span className="font-medium whitespace-nowrap shrink-0">Evita:</span>
                           <span className="truncate">{supplement.incompatibilities.map(i => i.targetSupplementName).join(', ')}</span>
                         </div>
                       )}
                     </div>
-
                   </div>
 
-                  {/* Card Actions Footer */}
-                  <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                  {/* Minimal action row */}
+                  <div className="mt-4 pt-3 border-t border-sky-100/80 dark:border-sky-900/50 flex items-center justify-between gap-2 text-xs">
                     <button
                       onClick={() => onOpenDetail(supplement)}
-                      className="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline flex items-center gap-1"
+                      className="font-medium text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 flex items-center gap-1 whitespace-nowrap"
                     >
-                      <span>Scheda Clinica</span>
-                      <ExternalLink className="w-3 h-3" />
+                      <span>Scheda</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       <button
                         onClick={() => onAddToReminder(supplement)}
-                        className="px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md transition-colors"
-                        title="Aggiungi al Promemoria"
+                        className="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-sky-950/70 transition-colors whitespace-nowrap"
+                        title="Aggiungi al promemoria"
                       >
                         Promemoria
                       </button>
-
                       <button
                         onClick={() => onToggleStack(supplement.id)}
-                        className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors flex items-center gap-1 ${
+                        className={`px-2.5 py-1 rounded-md font-semibold transition-colors flex items-center gap-1 whitespace-nowrap ${
                           isSelectedInStack
-                            ? 'bg-teal-700 text-white'
-                            : 'bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 hover:bg-teal-100'
+                            ? 'bg-sky-700 text-white'
+                            : 'bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900'
                         }`}
                       >
-                        {isSelectedInStack ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-                        <span>{isSelectedInStack ? 'Nello Stack' : 'Verifica'}</span>
+                        {isSelectedInStack ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                        <span>{isSelectedInStack ? 'Stack' : 'Verifica'}</span>
                       </button>
                     </div>
                   </div>
-
-                </div>
+                </article>
               );
             })}
           </div>
 
-          {/* Load More Button */}
           {!search.trim() && visibleCount < filtered.length && (
-            <div className="flex items-center justify-center gap-3 pt-4">
+            <div className="flex items-center justify-center gap-4 pt-4">
               <button
                 onClick={() => setVisibleCount(prev => prev + 24)}
-                className="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-xs"
+                className="px-4 py-2 rounded-lg border border-sky-200 dark:border-sky-800 bg-white dark:bg-[#0b1728] text-xs font-semibold text-[#0a0f18] dark:text-slate-200 hover:border-sky-400 transition-colors"
               >
-                Carica altri 24 integratori ({filtered.length - visibleCount} rimanenti)
+                Altri 24 ({filtered.length - visibleCount} rimanenti)
               </button>
               <button
                 onClick={() => setVisibleCount(filtered.length)}
-                className="px-4 py-2.5 rounded-xl bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 text-sm font-semibold hover:bg-teal-100 transition-colors"
+                className="text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline"
               >
-                Mostra tutti ({filtered.length})
+                Mostra tutti
               </button>
             </div>
           )}
         </>
       )}
-
     </div>
   );
 };

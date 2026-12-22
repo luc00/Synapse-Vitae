@@ -1,17 +1,14 @@
 import React from 'react';
 import { Supplement } from '../types/supplement';
-import { 
-  X, 
-  Clock, 
-  ShieldCheck, 
-  ShieldAlert, 
-  Sparkles, 
-  AlertTriangle, 
-  Plus, 
-  Check, 
-  HelpCircle,
-  Flame,
-  Award
+import {
+  X,
+  Clock,
+  ShieldCheck,
+  ShieldAlert,
+  Sparkles,
+  AlertTriangle,
+  Plus,
+  Check
 } from 'lucide-react';
 
 interface SupplementDetailModalProps {
@@ -32,209 +29,179 @@ export const SupplementDetailModal: React.FC<SupplementDetailModalProps> = ({
   if (!supplement) return null;
 
   return (
-    <div 
+    <div
       className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
       onClick={onClose}
     >
-      <div 
-        className="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8"
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="supplement-detail-title"
+        className="relative w-full max-w-2xl bg-white dark:bg-[#0b1728] rounded-xl border border-sky-200/80 dark:border-sky-900 shadow-2xl overflow-hidden my-8"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Header */}
-        <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-start justify-between gap-4">
+        {/* Header */}
+        <div className="px-6 py-5 border-b border-sky-100 dark:border-sky-900/60 flex items-start justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-teal-700 dark:text-teal-400 uppercase tracking-wider">
-              <span>{supplement.categoryLabel}</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <span className="font-semibold text-sky-700 dark:text-sky-400">{supplement.categoryLabel}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono text-slate-500">{supplement.scientificName}</span>
+              <span className="font-mono">{supplement.scientificName}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            <h2 id="supplement-detail-title" className="font-brand text-3xl font-bold text-[#0a0f18] dark:text-white mt-0.5">
               {supplement.name}
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
-              {supplement.shortTagline}
-            </p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">{supplement.shortTagline}</p>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors"
-            aria-label="Chiudi finestra"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-[#0a0f18] dark:hover:text-white transition-colors"
+            aria-label="Chiudi scheda"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Modal Body */}
-        <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
-          
-          {/* Overview Description */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
-              Panoramica & Meccanismo d’Azione
-            </h3>
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              {supplement.description}
-            </p>
-          </div>
+        {/* Body */}
+        <div className="px-6 py-5 space-y-6 max-h-[70vh] overflow-y-auto text-xs">
+          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            {supplement.description}
+          </p>
 
-          {/* Key Benefits */}
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
-              Benefici Fisiologici Dimostrati
-            </h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          {/* Benefits */}
+          <div className="pt-4 border-t border-sky-100 dark:border-sky-900/50 space-y-2">
+            <h3 className="font-semibold text-slate-500">Benefici principali</h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-slate-700 dark:text-slate-200">
               {supplement.primaryBenefits.map((b, idx) => (
-                <li key={idx} className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-200 flex items-start gap-2">
-                  <Award className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
+                <li key={idx} className="flex items-start gap-2">
+                  <span className="text-sky-600 dark:text-sky-400 font-bold">·</span>
                   <span>{b}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Timing & Food Matrix */}
-          <div className="p-4 rounded-xl bg-teal-50/50 dark:bg-teal-950/30 border border-teal-200/60 dark:border-teal-900/40">
-            <div className="flex items-center gap-2 text-xs font-bold text-teal-800 dark:text-teal-300 uppercase tracking-wider">
-              <Clock className="w-4 h-4" />
-              <span>Quando e Come Assumerlo (Orario & Pasti)</span>
+          {/* Timing & Dosage */}
+          <div className="pt-4 border-t border-sky-100 dark:border-sky-900/50 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="space-y-1">
+              <div className="flex items-center gap-1.5 font-semibold text-slate-500">
+                <Clock className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+                <span>Orario ideale</span>
+              </div>
+              <p className="text-slate-800 dark:text-slate-200 leading-relaxed">{supplement.timing.instructions}</p>
+              {supplement.timing.avoidTimes && (
+                <p className="text-rose-700 dark:text-rose-400 mt-1">Evitare: {supplement.timing.avoidTimes}</p>
+              )}
             </div>
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200 mt-2">
-              {supplement.timing.instructions}
-            </p>
-            {supplement.timing.avoidTimes && (
-              <p className="text-xs text-rose-700 dark:text-rose-400 mt-2 flex items-center gap-1.5 font-medium">
-                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                <span>Orario sconsigliato: {supplement.timing.avoidTimes}</span>
-              </p>
-            )}
+
+            <div className="space-y-1">
+              <span className="font-semibold text-slate-500 block">Dosaggio e forme</span>
+              <div className="font-mono font-bold text-[#0a0f18] dark:text-white">{supplement.recommendedDosage}</div>
+              <p className="text-slate-600 dark:text-slate-300">{supplement.bestForms.join(' · ')}</p>
+            </div>
           </div>
 
-          {/* Liver Safety & Cycling */}
-          <div className="p-4 rounded-xl bg-amber-50/50 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40">
+          {/* Liver */}
+          <div className="pt-4 border-t border-sky-100 dark:border-sky-900/50 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider">
+              <div className="flex items-center gap-1.5 font-semibold text-[#0a0f18] dark:text-white">
                 {supplement.liverSafety.hepatoprotective ? (
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <ShieldCheck className="w-4 h-4 text-green-600 dark:text-green-400" />
                 ) : (
                   <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 )}
-                <span>Salute del Fegato & Protocollo di Pausa</span>
+                <span>Fegato e pause</span>
               </div>
-              <span className={`text-xs px-2 py-0.5 rounded font-medium ${
+              <span className={`font-medium ${
                 supplement.liverSafety.hepatoprotective
-                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                  ? 'text-green-700 dark:text-green-400'
                   : supplement.liverSafety.riskLevel === 'alto_richiede_cicli'
-                  ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
-                  : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                  ? 'text-rose-700 dark:text-rose-400'
+                  : 'text-amber-700 dark:text-amber-400'
               }`}>
-                {supplement.liverSafety.hepatoprotective ? 'Epatoprotettivo' : supplement.liverSafety.riskLevel === 'alto_richiede_cicli' ? 'Ciclo Obbligatorio' : 'Sicurezza Standard'}
+                {supplement.liverSafety.hepatoprotective
+                  ? 'Epatoprotettivo'
+                  : supplement.liverSafety.riskLevel === 'alto_richiede_cicli'
+                  ? 'Ciclo obbligatorio'
+                  : 'Sicurezza standard'}
               </span>
             </div>
-
-            <p className="text-xs text-slate-700 dark:text-slate-300 mt-2 leading-relaxed">
-              {supplement.liverSafety.impactDescription}
-            </p>
-
-            <div className="mt-3 pt-2 border-t border-amber-200/50 dark:border-amber-900/30 text-xs font-medium text-amber-900 dark:text-amber-200">
-              <span className="font-bold">Regola di Stacco: </span>
-              <span>{supplement.liverSafety.cycleProtocol.description}</span>
-            </div>
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{supplement.liverSafety.impactDescription}</p>
+            <p className="font-medium text-[#0a0f18] dark:text-slate-200">{supplement.liverSafety.cycleProtocol.description}</p>
           </div>
 
-          {/* Best Forms & Dosage */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Dosaggio Raccomandato</span>
-              <div className="text-sm font-bold font-mono text-slate-900 dark:text-white mt-1">
-                {supplement.recommendedDosage}
-              </div>
-            </div>
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Migliori Forme Biodisponibili</span>
-              <div className="text-xs text-slate-800 dark:text-slate-200 mt-1 font-medium space-y-0.5">
-                {supplement.bestForms.map((f, i) => (
-                  <div key={i}>✓ {f}</div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Synergies (Cosa combinare) */}
+          {/* Synergies */}
           {supplement.positiveSynergies.length > 0 && (
-            <div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider mb-2">
+            <div className="pt-4 border-t border-sky-100 dark:border-sky-900/50 space-y-2">
+              <div className="flex items-center gap-1.5 font-semibold text-green-800 dark:text-green-400">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Sinergie Ottimali (Da Assumere Insieme)</span>
+                <span>Sinergie consigliate</span>
               </div>
-              <div className="space-y-2">
+              <div className="divide-y divide-sky-100/70 dark:divide-sky-900/40">
                 {supplement.positiveSynergies.map((syn, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40 text-xs">
-                    <div className="font-semibold text-emerald-900 dark:text-emerald-300">
-                      + Con {syn.targetSupplementName} ({syn.synergyType})
+                  <div key={idx} className="py-2 first:pt-0">
+                    <div className="font-semibold text-[#0a0f18] dark:text-white">
+                      {syn.targetSupplementName} <span className="font-normal text-green-700 dark:text-green-400">· {syn.synergyType}</span>
                     </div>
-                    <p className="text-slate-700 dark:text-slate-300 mt-1">{syn.description}</p>
-                    <p className="text-slate-500 dark:text-slate-400 text-[11px] mt-1 italic">Biochimica: {syn.mechanism}</p>
+                    <p className="text-slate-600 dark:text-slate-300 mt-0.5">{syn.description}</p>
                   </div>
                 ))}
               </div>
             </div>
           )}
 
-          {/* Incompatibilities (Cosa NON combinare) */}
+          {/* Incompatibilities */}
           {supplement.incompatibilities.length > 0 && (
-            <div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-rose-800 dark:text-rose-400 uppercase tracking-wider mb-2">
+            <div className="pt-4 border-t border-sky-100 dark:border-sky-900/50 space-y-2">
+              <div className="flex items-center gap-1.5 font-semibold text-rose-800 dark:text-rose-400">
                 <AlertTriangle className="w-3.5 h-3.5" />
-                <span>Incompatibilità & Conflitti (Cosa NON Combinare)</span>
+                <span>Incompatibilità</span>
               </div>
-              <div className="space-y-2">
+              <div className="divide-y divide-sky-100/70 dark:divide-sky-900/40">
                 {supplement.incompatibilities.map((inc, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-rose-50/40 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/40 text-xs">
+                  <div key={idx} className="py-2 first:pt-0">
                     <div className="font-semibold text-rose-900 dark:text-rose-300">
-                      ⚠️ Conflitto con {inc.targetSupplementName} (Rischio: {inc.severity})
+                      {inc.targetSupplementName} <span className="font-normal">· {inc.severity}</span>
                     </div>
-                    <p className="text-slate-700 dark:text-slate-300 mt-1">{inc.reason}</p>
-                    <p className="text-rose-800 dark:text-rose-300 font-medium mt-1">Consiglio: {inc.recommendation}</p>
+                    <p className="text-slate-600 dark:text-slate-300 mt-0.5">{inc.reason} — {inc.recommendation}</p>
                   </div>
                 ))}
               </div>
             </div>
           )}
-
         </div>
 
-        {/* Modal Footer Actions */}
-        <div className="p-4 sm:p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/50 flex flex-wrap items-center justify-between gap-3">
+        {/* Footer Actions */}
+        <div className="px-6 py-4 border-t border-sky-100 dark:border-sky-900/60 flex flex-wrap items-center justify-between gap-3 text-xs">
           <button
             onClick={() => onAddToStack(supplement.id)}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors flex items-center gap-2 ${
+            className={`px-3.5 py-2 rounded-lg font-semibold transition-colors flex items-center gap-1.5 ${
               isInStack
-                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
-                : 'bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
+                ? 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300'
+                : 'border border-sky-200 dark:border-sky-800 text-[#0a0f18] dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950'
             }`}
           >
-            {isInStack ? <Check className="w-4 h-4" /> : <Sparkles className="w-4 h-4 text-teal-600" />}
-            <span>{isInStack ? 'Presente nel Verificatore' : 'Aggiungi al Verificatore'}</span>
+            {isInStack ? <Check className="w-3.5 h-3.5" /> : <Sparkles className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />}
+            <span>{isInStack ? 'Nel verificatore' : 'Aggiungi al verificatore'}</span>
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <button
               onClick={() => onAddToReminder(supplement)}
-              className="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm"
+              className="px-4 py-2 rounded-lg bg-[#0a0f18] hover:bg-sky-800 dark:bg-sky-600 dark:hover:bg-sky-500 text-white font-semibold transition-colors flex items-center gap-1.5"
             >
-              <Plus className="w-4 h-4" />
-              <span>Aggiungi al Promemoria</span>
+              <Plus className="w-3.5 h-3.5" />
+              <span>Promemoria</span>
             </button>
             <button
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+              className="text-slate-500 hover:text-[#0a0f18] dark:hover:text-white"
             >
               Chiudi
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );
